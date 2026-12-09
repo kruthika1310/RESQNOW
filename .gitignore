@@ -1,0 +1,24 @@
+# Maven build output
+target/
+
+# Eclipse
+.classpath
+.project
+.settings/
+.metadata/
+bin/
+
+# Tomcat / IDE
+.apt_generated/
+.factorypath
+*.log
+.idea/
+*.iml
+.vscode/
+
+# Local secrets: never commit your real MySQL password
+src/main/resources/db.properties
+
+# OS files
+.DS_Store
+Thumbs.db

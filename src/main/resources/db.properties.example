@@ -1,0 +1,4 @@
+# Change user and password to YOUR MySQL login
+db.url=jdbc:mysql://localhost:3306/resqnow?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+db.user=root
+db.password=CHANGE_ME

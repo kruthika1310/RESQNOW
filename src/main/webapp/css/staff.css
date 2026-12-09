@@ -1,0 +1,10 @@
+body{background:var(--grey)}
+.card{border:1px solid var(--line);border-radius:12px}
+.stat-card .num{font:700 2rem/1.1 'Poppins',sans-serif}
+.bar-track{height:12px;background:#E6EBF3;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;background:var(--red)}
+.table td,.table th{vertical-align:top;font-size:.9rem}
+.table th{font-size:.75rem;text-transform:uppercase;color:var(--mute)}
+.desc-cell{max-width:240px}
+.rq-toast{position:fixed;right:16px;bottom:16px;max-width:320px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;z-index:2000;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.notice-unread{font-weight:600}
