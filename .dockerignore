@@ -1,0 +1,7 @@
+
+.git
+.vscode
+target
+*.log
+.env
+db.properties

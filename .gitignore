@@ -22,3 +22,5 @@ src/main/resources/db.properties
 # OS files
 .DS_Store
 Thumbs.db
+database/resqnow_backup.sql
+effective-pom
