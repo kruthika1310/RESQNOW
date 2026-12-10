@@ -13,6 +13,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.Emergency;
 import websocket.AlertEndpoint;
+import util.PriorityCalculator;
 
 /** Citizen emergency form. GET shows the form, POST saves the request. No login needed. */
 @WebServlet("/emergency")
@@ -99,6 +100,11 @@ public class EmergencyServlet extends HttpServlet {
         e.setLongitude(lng);
         e.setLocationAddress(address);
         e.setLocationSource(locationSource);
+        // Automatically calculate emergency priority
+String suggestedPriority =
+        PriorityCalculator.calculatePriority(category, description);
+
+e.setPriority(suggestedPriority);
 
         try {
             String ref = dao.create(e);

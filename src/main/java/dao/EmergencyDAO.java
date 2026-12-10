@@ -40,7 +40,8 @@ public class EmergencyDAO {
      */
     public String create(Emergency e) throws SQLException {
         String insertSql = "INSERT INTO emergencies (reference_no, category, description, phone, "
-                + "latitude, longitude, location_address, location_source) VALUES (?,?,?,?,?,?,?,?)";
+        + "latitude, longitude, location_address, location_source, priority) "
+        + "VALUES (?,?,?,?,?,?,?,?,?)";
         try (Connection con = DBConnection.getConnection()) {
             con.setAutoCommit(false);
             try {
@@ -57,7 +58,8 @@ public class EmergencyDAO {
                         ps.setObject(6, e.getLongitude(), Types.DECIMAL);
                         ps.setString(7, e.getLocationAddress());
                         ps.setString(8, e.getLocationSource());
-                        ps.executeUpdate();
+                        ps.setString(9, e.getPriority());
+                                                ps.executeUpdate();
                         try (ResultSet keys = ps.getGeneratedKeys()) {
                             keys.next();
                             id = keys.getInt(1);
