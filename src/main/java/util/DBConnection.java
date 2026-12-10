@@ -1,3 +1,5 @@
+
+
 package util;
 
 import java.io.IOException;
@@ -7,38 +9,55 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/**
- * Gives every DAO class a database connection.
- * Settings are read once from src/main/resources/db.properties.
- * Usage: try (Connection con = DBConnection.getConnection()) { ... }
- * (try-with-resources closes the connection automatically.)
- */
 public final class DBConnection {
 
     private static final String URL;
     private static final String USER;
     private static final String PASSWORD;
 
-    // static block: runs once, when the class is first loaded
     static {
-        try (InputStream in = DBConnection.class.getClassLoader()
-                .getResourceAsStream("db.properties")) {
-            if (in == null) {
-                throw new IllegalStateException("db.properties not found in src/main/resources");
-            }
+        try {
             Properties p = new Properties();
-            p.load(in);
-            URL = p.getProperty("db.url");
-            USER = p.getProperty("db.user");
-            PASSWORD = p.getProperty("db.password");
-            // Needed inside Tomcat so the driver is registered
+
+            try (InputStream in = DBConnection.class.getClassLoader()
+                    .getResourceAsStream("db.properties")) {
+                if (in != null) {
+                    p.load(in);
+                }
+            }
+
+            // Environment variables take priority on Render.
+            URL = getSetting("DB_URL", "db.url", p);
+            USER = getSetting("DB_USER", "db.user", p);
+            PASSWORD = getSetting("DB_PASSWORD", "db.password", p);
+
+            if (URL == null || USER == null || PASSWORD == null) {
+                throw new IllegalStateException(
+                    "Database configuration is incomplete."
+                );
+            }
+
             Class.forName("com.mysql.cj.jdbc.Driver");
+
         } catch (IOException | ClassNotFoundException e) {
             throw new ExceptionInInitializerError(e);
         }
     }
 
-    private DBConnection() { }   // utility class: nobody creates objects of it
+    private static String getSetting(
+            String envName, String propertyName, Properties p) {
+
+        String value = System.getenv(envName);
+
+        if (value == null || value.isBlank()) {
+            value = p.getProperty(propertyName);
+        }
+
+        return value == null ? null : value.trim();
+    }
+
+    private DBConnection() {
+    }
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
