@@ -35,6 +35,24 @@
     </div>
   </div>
 </section>
+<section class="py-4 bg-light">
+  <div class="container text-center">
+    <h2 class="h4 fw-bold mb-3">Staff Portal</h2>
+    <p class="text-secondary">Authorized staff can access their dashboards here.</p>
+
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="${ctx}/login?role=admin"
+         class="btn btn-dark px-4">
+        Admin Login
+      </a>
+
+      <a href="${ctx}/login?role=responder"
+         class="btn btn-outline-dark px-4">
+        Responder Login
+      </a>
+    </div>
+  </div>
+</section>
 
 <section class="alt py-5">
   <div class="container">

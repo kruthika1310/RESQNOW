@@ -25,9 +25,6 @@
     </div>
     <button class="btn btn-danger w-100 py-2 fw-semibold" type="submit">Log in</button>
   </form>
-  <div class="notice mt-3"><b>Demo accounts (sample data)</b><br>
-    Admin: admin@resqnow.com / admin123<br>
-    Responder: suresh@resqnow.com / responder123</div>
 </main>
 <%@ include file="/WEB-INF/views/citizen/_foot.jspf" %>
 </body>

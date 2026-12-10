@@ -38,7 +38,16 @@ public class LoginServlet extends HttpServlet {
             resp.sendRedirect(req.getContextPath() + home((String) s.getAttribute("userRole")));
             return;
         }
-        req.setAttribute("loggedOut", "1".equals(req.getParameter("out")));
+       String requestedRole = req.getParameter("role");
+
+req.setAttribute(
+    "role",
+    "responder".equalsIgnoreCase(requestedRole)
+        ? "RESPONDER"
+        : "ADMIN"
+);
+
+req.setAttribute("loggedOut", "1".equals(req.getParameter("out")));
         req.getRequestDispatcher(VIEW).forward(req, resp);
     }
 
